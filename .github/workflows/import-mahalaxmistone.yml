@@ -1,0 +1,34 @@
+name: Import Mahalaxmi Stone website files
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-mahalaxmistone.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Copy the matching uploaded ZIP snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet https://github.com/rathoreharsh2004/mahalaxmistone.git /tmp/mahalaxmistone-source
+          git -C /tmp/mahalaxmistone-source checkout --quiet 381f0ae7438cbd224b68d15864ad4cb45dc3730b
+          cp -a /tmp/mahalaxmistone-source/assets ./assets
+          cp /tmp/mahalaxmistone-source/index.html ./index.html
+          cp /tmp/mahalaxmistone-source/style.css ./style.css
+          cp /tmp/mahalaxmistone-source/script.js ./script.js
+          cp /tmp/mahalaxmistone-source/README.txt ./README.txt
+          git add assets index.html style.css script.js README.txt
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Import complete Mahalaxmi Stone website and images"
+            git push origin HEAD:main
+          fi
