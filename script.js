@@ -590,13 +590,16 @@ Please provide your best quarry quote and dispatch details.`;
       slider.addEventListener('mouseenter',stop); slider.addEventListener('mouseleave',start); show(0); start();
     });
     const video = document.getElementById('heritageVideo'); if (!video) return;
-    let index=0, paused=false; const pause=document.getElementById('heritagePause');
-    const show = n => { index=(n+5)%5; video.src='assets/m'+(index+1)+'.mp4'; video.muted=true; video.setAttribute('aria-label','Craftsmanship video '+(index+1)); document.getElementById('heritageCount').textContent=(index+1)+' / 5'; if(!paused) video.play().catch(()=>{}); };
+    const buttons = [...document.querySelectorAll('[data-heritage-video]')];
+    video.muted = true; video.loop = true;
     video.addEventListener('volumechange',()=>{if(!video.muted)video.muted=true;});
-    video.addEventListener('ended',()=>show(index+1));
-    document.getElementById('heritagePrev').addEventListener('click',()=>show(index-1));
-    document.getElementById('heritageNext').addEventListener('click',()=>show(index+1));
-    pause.addEventListener('click',()=>{paused=!paused; if(paused)video.pause();else video.play().catch(()=>{});pause.textContent=paused?'Play':'Pause';});
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const n = button.dataset.heritageVideo;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      video.src = 'assets/m'+n+'.mp4'; video.muted = true;
+      video.setAttribute('aria-label','Craftsmanship video '+n);
+      video.play().catch(()=>{});
+    }));
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMedia);else initMedia();
 })();
