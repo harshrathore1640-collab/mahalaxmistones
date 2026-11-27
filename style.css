@@ -608,19 +608,14 @@ ul {
   position: absolute;
   inset: 0;
   background: url("assets/hero-bg.jpg") center 35% / cover no-repeat;
-  transform: scale(1.03);
+  transform: none;
   transition: transform 8s ease-out;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(7, 23, 16, 0.88) 0%,
-    rgba(10, 40, 28, 0.72) 50%,
-    rgba(7, 23, 16, 0.85) 100%
-  );
+  background: rgba(0, 0, 0, 0.18);
 }
 
 .hero-content {
@@ -2668,3 +2663,11 @@ ul {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Limestone Cobbles */
+.cobbles-section { background: #fbfaf7; }
+.cobbles-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.cobbles-card { background: #fff; border: 1px solid #e2e6df; border-radius: 18px; padding: clamp(24px,4vw,48px); text-align: center; box-shadow: 0 8px 28px rgba(7,23,16,.06); }
+.cobbles-card h3 { font-family: var(--font-heading); color: #173c2d; font-size: clamp(1.4rem,2.5vw,2rem); margin-bottom: 12px; }
+.cobbles-card p { color: #52645a; line-height: 1.7; }
+@media(max-width: 640px) { .cobbles-grid { grid-template-columns: 1fr; } }
