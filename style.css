@@ -2671,3 +2671,16 @@ ul {
 .cobbles-card h3 { font-family: var(--font-heading); color: #173c2d; font-size: clamp(1.4rem,2.5vw,2rem); margin-bottom: 12px; }
 .cobbles-card p { color: #52645a; line-height: 1.7; }
 @media(max-width: 640px) { .cobbles-grid { grid-template-columns: 1fr; } }
+
+/* Cobbles and craftsmanship media */
+.cobbles-card { overflow:hidden; }
+.cobbles-slider { position:relative; background:#e9ece7; border-radius:12px; overflow:hidden; margin-bottom:22px; aspect-ratio:4/3; }
+.cobbles-slider img { width:100%; height:100%; object-fit:contain; display:block; }
+.cobbles-slider img[hidden] { display:none; }
+.media-prev,.media-next { position:absolute; top:50%; transform:translateY(-50%); border:0; border-radius:50%; width:40px; height:40px; background:rgba(0,0,0,.65); color:white; font-size:28px; cursor:pointer; }
+.media-prev { left:10px; } .media-next { right:10px; }
+.media-count { position:absolute; bottom:10px; right:10px; background:rgba(0,0,0,.65); color:white; padding:4px 10px; border-radius:20px; font-size:12px; }
+.heritage-video-gallery { margin:18px 0; background:#17251e; border-radius:12px; overflow:hidden; }
+.heritage-video-gallery video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#111; }
+.heritage-video-controls { display:flex; justify-content:center; align-items:center; gap:12px; padding:10px; color:white; }
+.heritage-video-controls button { border:1px solid #ffffff55; background:transparent; color:white; border-radius:6px; padding:6px 14px; cursor:pointer; }

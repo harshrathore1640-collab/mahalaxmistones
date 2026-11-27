@@ -578,3 +578,25 @@ Please provide your best quarry quote and dispatch details.`;
     reveals.forEach(el => el.classList.add("visible"));
   }
 });
+
+;(() => {
+  function initMedia() {
+    document.querySelectorAll('[data-cobbles-slider]').forEach(slider => {
+      const images = [...slider.querySelectorAll('img')]; let index = 0;
+      const show = n => { index = (n + images.length) % images.length; images.forEach((img,i) => img.hidden = i !== index); slider.querySelector('.media-count').textContent = (index+1)+' / '+images.length; };
+      let timer; const stop = () => clearInterval(timer); const start = () => { stop(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(index+1), 4000); };
+      slider.querySelector('.media-prev').addEventListener('click',()=>{show(index-1);start();});
+      slider.querySelector('.media-next').addEventListener('click',()=>{show(index+1);start();});
+      slider.addEventListener('mouseenter',stop); slider.addEventListener('mouseleave',start); show(0); start();
+    });
+    const video = document.getElementById('heritageVideo'); if (!video) return;
+    let index=0, paused=false; const pause=document.getElementById('heritagePause');
+    const show = n => { index=(n+5)%5; video.src='assets/m'+(index+1)+'.mp4'; video.muted=true; video.setAttribute('aria-label','Craftsmanship video '+(index+1)); document.getElementById('heritageCount').textContent=(index+1)+' / 5'; if(!paused) video.play().catch(()=>{}); };
+    video.addEventListener('volumechange',()=>{if(!video.muted)video.muted=true;});
+    video.addEventListener('ended',()=>show(index+1));
+    document.getElementById('heritagePrev').addEventListener('click',()=>show(index-1));
+    document.getElementById('heritageNext').addEventListener('click',()=>show(index+1));
+    pause.addEventListener('click',()=>{paused=!paused; if(paused)video.pause();else video.play().catch(()=>{});pause.textContent=paused?'Play':'Pause';});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMedia);else initMedia();
+})();
