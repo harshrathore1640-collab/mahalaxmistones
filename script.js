@@ -1,6 +1,6 @@
 /**
  * MAHALAXMI STONE — CLIENT INTERACTION ENGINE
- * Bethamcherla, Kurnool · Belong to Rajasthan Heritage
+ * Bethamcherla, Dist. Nandyal, Andhra Pradesh – 518599 · Belong to Rajasthan Heritage
  */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -133,8 +133,8 @@ document.addEventListener("DOMContentLoaded", () => {
     kadapa: {
       kicker: "SIGNATURE LIMESTONE · 01",
       title: "Kadapa Black Limestone",
-      desc: "Mined from Bethamcherla, Kurnool, Kadapa Black is one of India's most celebrated architectural limestones. Renowned for its rich charcoal-black hue, dense non-porous structure, and exceptional resilience under extreme weather conditions. It takes a velvety cleft split or a modern honed matte finish with equal grace.",
-      origin: "Bethamcherla, Kurnool District (Andhra Pradesh)",
+      desc: "Mined from Bethamcherla, Dist. Nandyal, Andhra Pradesh – 518599, Kadapa Black is one of India's most celebrated architectural limestones. Renowned for its rich charcoal-black hue, dense non-porous structure, and exceptional resilience under extreme weather conditions. It takes a velvety cleft split or a modern honed matte finish with equal grace.",
+      origin: "Bethamcherla, Dist. Nandyal, Andhra Pradesh – 518599",
       sizes: "30x30 cm, 60x30 cm, 60x60 cm, 90x60 cm & bespoke slabs",
       thickness: "20mm, 25mm, 30mm, 40mm calibrated",
       finishes: "Natural Cleft, River Wash / Leathered, Honed (Matte), Mirror Polish",
@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
       kicker: "SIGNATURE LIMESTONE · 02",
       title: "Ash Grey Limestone",
       desc: "A contemporary neutral limestone with subtle tonal gradations and delicate natural strata lines. Ash Grey provides a minimalist, monolithic canvas that pairs perfectly with modern glass, timber, and exposed concrete architectural styles.",
-      origin: "Bethamcherla, Kurnool (Andhra Pradesh)",
+      origin: "Bethamcherla, Dist. Nandyal, Andhra Pradesh – 518599",
       sizes: "30x30 cm, 60x30 cm, 60x60 cm, 90x60 cm & Cut-to-Size",
       thickness: "20mm, 25mm, 30mm calibrated",
       finishes: "Honed (Satin Matte), Natural Split, Shot-Blasted, Tumbled",

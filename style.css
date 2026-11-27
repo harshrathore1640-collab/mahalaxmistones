@@ -1,6 +1,6 @@
 /* ==========================================================================
    MAHALAXMI STONE — PREMIUM LIMESTONE ARCHITECTURAL STYLESHEET
-   Bethamcherla, Kurnool · Belong to Rajasthan Heritage
+   Bethamcherla, Dist. Nandyal, Andhra Pradesh – 518599 · Belong to Rajasthan Heritage
    ========================================================================== */
 
 /* --- CSS Variables & Design Tokens --- */
@@ -2711,3 +2711,7 @@ ul {
  .heritage-selectors .process-item span { font-size:.65rem; }
  .heritage-selectors .process-item video { height:60px; }
 }
+
+.business-email { overflow-wrap:anywhere; }
+.call-float { display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:#173c2d; color:#fff; font-size:26px; text-decoration:none; box-shadow:0 4px 15px #0003; }
+@media(max-width:640px){.call-float{display:none;}}
