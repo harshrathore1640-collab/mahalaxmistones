@@ -2715,3 +2715,13 @@ ul {
 .business-email { overflow-wrap:anywhere; }
 .call-float { display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:#173c2d; color:#fff; font-size:26px; text-decoration:none; box-shadow:0 4px 15px #0003; }
 @media(max-width:640px){.call-float{display:none;}}
+
+/* Mobile navigation overlays the hero, just like desktop. */
+@media (max-width: 900px) {
+  .header:not(.scrolled) { background:transparent; backdrop-filter:none; box-shadow:none; border-bottom:0; }
+  .header .top-bar { display:none; }
+  .header:not(.scrolled) .hamburger .bar { background:#fff; box-shadow:0 1px 3px #0008; }
+}
+.cobbles-intro { max-width:760px; margin:10px auto 0; color:var(--color-text); line-height:1.75; text-align:center; }
+#limestone-cobbles .section-subtitle { margin-bottom:8px; }
+@media(max-width:640px){.cobbles-intro{font-size:.94rem;line-height:1.65;}}
