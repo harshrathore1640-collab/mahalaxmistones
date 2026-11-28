@@ -2749,3 +2749,6 @@ ul {
 
 /* Natural-size video cards: no forced aspect ratio or multi-column squeeze. */
 .cobbles-grid{align-items:start}.cobbles-card{align-self:start;height:auto;min-width:0}.cobbles-card .cobbles-videos{display:flex;flex-direction:column;align-items:stretch;gap:16px;width:100%;height:auto;min-height:0}.cobbles-card .cobbles-videos video{display:block;width:100%;max-width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain;background:transparent;border-radius:10px}.main-video-card.heritage-video-gallery{height:auto;min-height:0}.main-video-card.heritage-video-gallery video:not([hidden]){display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;background:transparent}.main-video-card.heritage-video-gallery video[hidden]{display:none}
+
+/* Actual mixed photo/video slider: size the frame from the active media. */
+.cobbles-card .cobbles-slider{height:auto;min-height:0;max-height:none;aspect-ratio:auto;background:transparent}.cobbles-card .cobbles-slider img:not([hidden]),.cobbles-card .cobbles-slider video:not([hidden]){display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain;background:transparent;position:static}.cobbles-card .cobbles-slider img[hidden],.cobbles-card .cobbles-slider video[hidden]{display:none!important}
