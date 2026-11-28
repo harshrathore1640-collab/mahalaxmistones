@@ -2733,3 +2733,5 @@ ul {
 .hero-bg::after{content:"";position:absolute;inset:0;background:url("assets/hhh.png") center 35% / cover no-repeat;opacity:0;animation:heroPhotoSwap 12s infinite;pointer-events:none}
 @keyframes heroPhotoSwap{0%,40%,100%{opacity:0}50%,90%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.hero-bg::after{animation:none}}
+
+.cobbles-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.cobbles-videos video{width:100%;aspect-ratio:4/3;object-fit:contain;background:#17251e;border-radius:10px}.heritage-placeholder #heritagePlaceholder{min-height:300px;display:grid;place-items:center;color:#fff;padding:24px;text-align:center}.heritage-placeholder #heritagePlaceholder[hidden],.heritage-placeholder video[hidden]{display:none}.heritage-selectors button:disabled{opacity:.65;cursor:default}@media(max-width:480px){.cobbles-videos{grid-template-columns:1fr}.heritage-placeholder #heritagePlaceholder{min-height:220px}}

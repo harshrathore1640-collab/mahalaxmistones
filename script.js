@@ -593,10 +593,15 @@ Please provide your best quarry quote and dispatch details.`;
     const buttons = [...document.querySelectorAll('[data-heritage-video]')];
     video.muted = true; video.loop = true;
     video.addEventListener('volumechange',()=>{if(!video.muted)video.muted=true;});
+    document.querySelectorAll('.cobbles-videos video').forEach(v=>{v.muted=true;v.addEventListener('volumechange',()=>{if(!v.muted)v.muted=true;});});
+    buttons.forEach(button => {
+      const src='assets/n'+button.dataset.heritageVideo+'.mp4';
+      fetch(src,{method:'HEAD'}).then(r=>{if(r.ok && /video\/|octet-stream/i.test(r.headers.get('content-type')||'')){button.dataset.videoSrc=src;button.disabled=false;}}).catch(()=>{});
+    });
     buttons.forEach(button => button.addEventListener('click', () => {
       const n = button.dataset.heritageVideo;
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-      video.src = 'assets/m'+n+'.mp4'; video.muted = true;
+      video.src = button.dataset.videoSrc; video.hidden = false; document.getElementById('heritagePlaceholder').hidden = true; video.muted = true;
       video.setAttribute('aria-label','Craftsmanship video '+n);
       video.play().catch(()=>{});
     }));
