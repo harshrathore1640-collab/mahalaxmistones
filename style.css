@@ -607,7 +607,7 @@ ul {
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: url("assets/hero-bg.jpg") center 35% / cover no-repeat;
+  background: url("assets/hh.png") center 35% / cover no-repeat;
   transform: none;
   transition: transform 8s ease-out;
 }
@@ -2728,3 +2728,8 @@ ul {
 
 /* Hero brand and product varieties */
 .hero .hero-brand{color:#fff;font-weight:700;font-size:clamp(2.8rem,7vw,5.4rem);text-transform:uppercase;letter-spacing:.015em}.hero .hero-brand .hero-strong{color:#ead5a6;text-shadow:0 2px 12px #0008}.hero .hero-varieties{color:#fff;font-weight:600;line-height:1.9;max-width:850px;margin-inline:auto;text-shadow:0 2px 8px #000c}.hero-varieties a{color:inherit;text-decoration:none}.hero-varieties a:hover{text-decoration:underline}.hero-varieties .hero-colours{color:#f4e1b9;font-size:.9em}.hero .hero-badge{color:#fff}@media(max-width:640px){.hero .hero-brand{font-size:clamp(2.2rem,9vw,3.5rem)}.hero .hero-varieties{font-size:.95rem;line-height:1.8}}
+
+/* Rotate the two new hero photographs without changing the text overlay. */
+.hero-bg::after{content:"";position:absolute;inset:0;background:url("assets/hhh.png") center 35% / cover no-repeat;opacity:0;animation:heroPhotoSwap 12s infinite;pointer-events:none}
+@keyframes heroPhotoSwap{0%,40%,100%{opacity:0}50%,90%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero-bg::after{animation:none}}
