@@ -282,7 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     modalThumbs.innerHTML = item.images.map((imgSrc, idx) => `
       <div class="modal-thumb ${idx === 0 ? 'active' : ''}" data-index="${idx}">
-        <img src="${imgSrc}" alt="${item.title} angle ${idx + 1}" loading="lazy">
+        <img src="${imgSrc}" alt="${item.title} angle ${idx + 1}" loading="eager">
       </div>
     `).join("");
 
