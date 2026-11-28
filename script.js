@@ -582,12 +582,14 @@ Please provide your best quarry quote and dispatch details.`;
 ;(() => {
   function initMedia() {
     document.querySelectorAll('[data-cobbles-slider]').forEach(slider => {
-      const images = [...slider.querySelectorAll('img')]; let index = 0;
-      const show = n => { index = (n + images.length) % images.length; images.forEach((img,i) => img.hidden = i !== index); slider.querySelector('.media-count').textContent = (index+1)+' / '+images.length; };
-      let timer; const stop = () => clearInterval(timer); const start = () => { stop(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(index+1), 4000); };
-      slider.querySelector('.media-prev').addEventListener('click',()=>{show(index-1);start();});
-      slider.querySelector('.media-next').addEventListener('click',()=>{show(index+1);start();});
-      slider.addEventListener('mouseenter',stop); slider.addEventListener('mouseleave',start); show(0); start();
+      const images = [...slider.querySelectorAll('img,video')]; let index=0,timer;
+      const stop=()=>clearTimeout(timer);
+      const start=()=>{stop();if(!matchMedia('(prefers-reduced-motion: reduce)').matches && images[index].tagName!=='VIDEO')timer=setTimeout(()=>show(index+1),4000);};
+      const show=n=>{stop();index=(n+images.length)%images.length;images.forEach((el,i)=>{el.hidden=i!==index;if(el.tagName==='VIDEO'){el.pause();if(i===index){el.currentTime=0;el.muted=true;el.play().catch(()=>{timer=setTimeout(()=>show(index+1),4000);});}}});slider.querySelector('.media-count').textContent=(index+1)+' / '+images.length;start();};
+      images.filter(el=>el.tagName==='VIDEO').forEach(v=>{v.addEventListener('ended',()=>{if(!v.hidden)show(index+1);});v.addEventListener('error',()=>{if(!v.hidden){stop();timer=setTimeout(()=>show(index+1),4000);}});});
+      slider.querySelector('.media-prev').addEventListener('click',()=>show(index-1));
+      slider.querySelector('.media-next').addEventListener('click',()=>show(index+1));
+      slider.addEventListener('mouseenter',stop);slider.addEventListener('mouseleave',start);show(0);
     });
     const video = document.getElementById('heritageVideo'); if (!video) return;
     const buttons = [...document.querySelectorAll('[data-heritage-video]')];
