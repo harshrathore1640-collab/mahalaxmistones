@@ -2752,3 +2752,6 @@ ul {
 
 /* Actual mixed photo/video slider: size the frame from the active media. */
 .cobbles-card .cobbles-slider{height:auto;min-height:0;max-height:none;aspect-ratio:auto;background:transparent}.cobbles-card .cobbles-slider img:not([hidden]),.cobbles-card .cobbles-slider video:not([hidden]){display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain;background:transparent;position:static}.cobbles-card .cobbles-slider img[hidden],.cobbles-card .cobbles-slider video[hidden]{display:none!important}
+
+/* Logo belongs to the initial hero header, not the sticky navigation. */
+.header.scrolled .logo{visibility:hidden;opacity:0;pointer-events:none}.header.scrolled .logo .brand-logo-img{visibility:hidden;opacity:0}.header:not(.scrolled) .logo,.header:not(.scrolled) .logo .brand-logo-img{visibility:visible;opacity:1}
