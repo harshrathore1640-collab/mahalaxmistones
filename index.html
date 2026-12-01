@@ -21,6 +21,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="style.css?v=hero-contrast-2">
+<style>
+.header .logo,.header.scrolled .logo,.header:not(.scrolled) .logo{display:none!important}
+.header .header-container .nav-menu{margin-inline:auto}
+.hero .hero-lotus{display:block;width:clamp(86px,12vw,140px);height:auto;margin:0 auto 8px;color:#e9c66d;filter:drop-shadow(0 2px 4px #0009)}
+.hero .hero-brand,.hero .hero-brand .hero-strong,.hero .hero-varieties,.hero .hero-varieties a,.hero .hero-varieties .hero-colours,.hero .hero-badge,.hero .stat-num,.hero .stat-label,.hero .btn-ghost{color:#e9c66d!important;-webkit-text-fill-color:#e9c66d!important}
+.hero .hero-badge{margin:8px auto 12px}
+.hero .btn-primary{background:#211a0d!important;color:#e9c66d!important;border:1px solid #e9c66d}
+.hero .btn-primary span{color:#e9c66d!important}
+@media(max-width:640px){.hero .hero-lotus{width:86px;margin-bottom:4px}.header .header-container .hamburger{margin-left:auto}}
+</style>
 </head>
 <body>
 
@@ -103,12 +113,20 @@
     <div class="hero-overlay"></div>
     
     <div class="hero-content">
+      <svg class="hero-lotus" viewBox="0 0 280 200" role="img" aria-label="Mahalaxmi lotus emblem" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M140 184C65 163 59 91 140 27C221 91 215 163 140 184Z"/>
+<path d="M140 184C87 157 89 109 140 57C191 109 193 157 140 184Z"/>
+<path d="M140 184C108 159 110 124 140 88C170 124 172 159 140 184ZM140 184V91"/>
+<path d="M140 184C68 190 35 128 83 43L108 55M140 184C212 190 245 128 197 43L172 55"/>
+<path d="M140 184C54 198 29 132 31 59Q53 60 72 73M140 184C226 198 251 132 249 59Q227 60 208 73"/>
+<path d="M140 184C82 190 51 135 45 77M140 184C198 190 229 135 235 77"/>
+</svg>
+      
+      <h1 class="hero-brand">Mahalaxmi <span class="hero-strong">Stone</span></h1>
       <div class="hero-badge">
         <span class="badge-dot"></span>
         <span>DIRECT MANUFACTURER &amp; SUPPLIER</span>
       </div>
-      
-      <h1 class="hero-brand">Mahalaxmi <span class="hero-strong">Stone</span></h1>
       
       <p class="hero-desc hero-varieties"><a href="#limestone-cobbles">Limestone Cobbles</a><span aria-hidden="true"> | </span><a href="#limestone-cobbles">Machine Cut Cobbles</a><span aria-hidden="true"> | </span><a href="#limestone-cobbles">Hand Cut Cobbles</a><br><a class="hero-colours" href="#limestone">Kadapa Black · Ash Grey · Tandur Yellow · Tandur Grey &amp; Blue</a></p>
 
