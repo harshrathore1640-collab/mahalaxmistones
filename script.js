@@ -241,7 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
       finishes: "Hand-Dressed, Tumbled Antique, Sawn Back",
       use: "Heavy Vehicle Driveways, Garden Pathways, Courtyard Plazas, Boundary Aprons",
       images: [
-        "assets/category-cobbles.jpg",
+        "assets/category-cobbles.jpeg",
         "assets/tandur-grey-blue-3.jpeg",
         "assets/tandur-yellow-3.jpeg",
         "assets/kadapa-black-4.jpeg"
