@@ -2755,3 +2755,19 @@ ul {
 
 /* Logo belongs to the initial hero header, not the sticky navigation. */
 .header.scrolled .logo{visibility:hidden;opacity:0;pointer-events:none}.header.scrolled .logo .brand-logo-img{visibility:hidden;opacity:0}.header:not(.scrolled) .logo,.header:not(.scrolled) .logo .brand-logo-img{visibility:visible;opacity:1}
+
+/* Mobile viewport and mixed-media stability */
+@media(max-width:900px){
+.mobile-drawer{width:min(300px,100%);height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+.mobile-bottom-dock{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.floating-actions{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.cobbles-card .cobbles-slider{aspect-ratio:4/3;height:auto;background:#e9ece7}
+.cobbles-card .cobbles-slider img:not([hidden]),.cobbles-card .cobbles-slider video:not([hidden]){width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+.cobbles-slider .media-prev,.cobbles-slider .media-next{width:44px;height:44px;z-index:2}
+.cobbles-slider .media-count{top:10px;bottom:auto;pointer-events:none}
+.calc-wrapper>*,.enquiry-card>*,.stone-grid>*,.footer-top>*{min-width:0}
+.modal-cta-row{flex-wrap:wrap}
+input,select,textarea{max-width:100%;font-size:16px}
+}
+@media(max-width:380px){.calc-wrapper,.enquiry-card{padding:20px 12px}.calc-box,.enquiry-form-wrap{padding:16px 12px}.hero .stat-pill{min-width:0;padding:8px 4px}.stat-label{overflow-wrap:anywhere}.heritage-selectors{grid-template-columns:repeat(3,minmax(0,1fr))}}
