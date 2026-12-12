@@ -582,11 +582,30 @@ Please provide your best quarry quote and dispatch details.`;
 ;(() => {
   function initMedia() {
     document.querySelectorAll('[data-cobbles-slider]').forEach(slider => {
-      const images = [...slider.querySelectorAll('img,video')]; let index=0,timer;
+      const images = [...slider.querySelectorAll('img,video')]; let index=0,timer,watchdog,epoch=0;
       const stop=()=>clearTimeout(timer);
-      const start=()=>{stop();if(!matchMedia('(prefers-reduced-motion: reduce)').matches && images[index].tagName!=='VIDEO')timer=setTimeout(()=>show(index+1),4000);};
-      const show=n=>{stop();index=(n+images.length)%images.length;images.forEach((el,i)=>{el.hidden=i!==index;if(el.tagName==='VIDEO'){el.pause();if(i===index){el.currentTime=0;el.muted=true;el.play().catch(()=>{timer=setTimeout(()=>show(index+1),4000);});}}});slider.querySelector('.media-count').textContent=(index+1)+' / '+images.length;start();};
-      images.filter(el=>el.tagName==='VIDEO').forEach(v=>{v.addEventListener('ended',()=>{if(!v.hidden)show(index+1);});v.addEventListener('error',()=>{if(!v.hidden){stop();timer=setTimeout(()=>show(index+1),4000);}});});
+      const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const start=()=>{stop();if(!reduced() && images[index].tagName!=='VIDEO')timer=setTimeout(()=>show(index+1),4000);};
+      const show=n=>{
+        stop();clearTimeout(watchdog);const token=++epoch;
+        index=(n+images.length)%images.length;
+        images.forEach((el,i)=>{el.hidden=i!==index;if(el.tagName==='VIDEO'&&i!==index)el.pause();});
+        const el=images[index];
+        slider.querySelector('.media-count').textContent=(index+1)+' / '+images.length;
+        if(el.tagName!=='VIDEO'){start();return;}
+        el.muted=true;el.defaultMuted=true;el.playsInline=true;el.controls=true;el.preload='auto';
+        if(el.readyState>0){try{el.currentTime=0;}catch{}}
+        const next=images[(index+1)%images.length];if(next.tagName==='VIDEO')next.preload='metadata';
+        const recover=()=>{if(token===epoch&&!reduced())show(index+1);};
+        watchdog=setTimeout(recover,20000);
+        el.play().catch(()=>{if(token===epoch){clearTimeout(watchdog);}});
+      };
+      images.filter(el=>el.tagName==='VIDEO').forEach(v=>{
+        v.addEventListener('ended',()=>{if(!v.hidden&&!reduced())show(index+1);});
+        v.addEventListener('playing',()=>{if(!v.hidden)clearTimeout(watchdog);});
+        v.addEventListener('waiting',()=>{if(!v.hidden){clearTimeout(watchdog);const token=epoch;watchdog=setTimeout(()=>{if(token===epoch&&!v.paused&&!reduced())show(index+1);},20000);}});
+        v.addEventListener('error',()=>{if(!v.hidden&&!reduced()){clearTimeout(watchdog);const token=epoch;watchdog=setTimeout(()=>{if(token===epoch)show(index+1);},4000);}});
+      });
       slider.querySelector('.media-prev').addEventListener('click',()=>show(index-1));
       slider.querySelector('.media-next').addEventListener('click',()=>show(index+1));
       slider.addEventListener('mouseenter',stop);slider.addEventListener('mouseleave',start);show(0);
