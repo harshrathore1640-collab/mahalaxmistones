@@ -2813,3 +2813,7 @@ input,select,textarea{max-width:100%;font-size:16px}
 /* Keep navigation above crossfading media. */
 .cobbles-slider .media-prev,.cobbles-slider .media-next,.cobbles-slider .media-count{z-index:3}
 .cobbles-slider[aria-busy='true'] .media-prev,.cobbles-slider[aria-busy='true'] .media-next{cursor:progress}
+
+/* Three cobbles categories on desktop; stacked on smaller screens. */
+@media (min-width: 901px) { .cobbles-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .cobbles-card { padding: clamp(16px,2vw,28px); } }
+@media (max-width: 900px) { .cobbles-grid { grid-template-columns: 1fr; } }
