@@ -611,31 +611,107 @@ Please provide your best quarry quote and dispatch details.`;
     document.querySelectorAll('[data-cobbles-slider]').forEach(slider => {
       const media = [...slider.querySelectorAll('img, video')];
       const count = slider.querySelector('.media-count');
-      let index = 0;
-
-      const show = nextIndex => {
-        index = (nextIndex + media.length) % media.length;
-        media.forEach((element, mediaIndex) => {
-          const active = mediaIndex === index;
-          if (element.tagName === 'VIDEO' && !active) {
-            element.pause();
-            element.currentTime = 0;
-          }
-          element.hidden = !active;
-          if (element.tagName === 'VIDEO' && active) {
+      if (!media.length) return;
+      let index = 0, busy = false;
+      const pending = new WeakMap();
+      const wrap = n => (n + media.length) % media.length;
+      const prepare = element => {
+        if (pending.has(element)) return pending.get(element);
+        const promise = new Promise((resolve, reject) => {
+          const video = element.tagName === 'VIDEO';
+          const event = video ? 'loadeddata' : 'load';
+          let timer;
+          const cleanup = () => {
+            clearTimeout(timer);
+            element.removeEventListener(event, ready);
+            element.removeEventListener('error', fail);
+          };
+          const fail = () => { cleanup(); reject(new Error('Media unavailable')); };
+          const ready = () => {
+            cleanup();
+            if (!video && element.decode) element.decode().then(resolve, reject);
+            else resolve();
+          };
+          element.addEventListener(event, ready, {once:true});
+          element.addEventListener('error', fail, {once:true});
+          timer = setTimeout(fail, 20000);
+          if (video) {
             element.muted = true;
             element.playsInline = true;
             element.controls = true;
-            element.preload = 'metadata';
-            // Video playback is user-controlled; changing media is manual only.
+            element.preload = 'auto';
+            if (element.readyState >= 2) ready();
+          } else {
+            element.loading = 'eager';
+            if (element.complete && element.naturalWidth) ready();
           }
         });
-        count.textContent = (index + 1) + ' / ' + media.length;
+        pending.set(element, promise);
+        promise.catch(() => pending.delete(element));
+        return promise;
       };
-
-      slider.querySelector('.media-prev').addEventListener('click', () => show(index - 1));
-      slider.querySelector('.media-next').addEventListener('click', () => show(index + 1));
-      show(0);
+      const warm = () => {
+        [wrap(index+1), wrap(index-1)].forEach(i => prepare(media[i]).catch(() => {}));
+      };
+      const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const show = async direction => {
+        if (busy || media.length < 2) return;
+        busy = true;
+        const next = wrap(index + direction), incoming = media[next], outgoing = media[index];
+        slider.setAttribute('aria-busy','true');
+        try {
+          await prepare(incoming);
+          const oldHeight = slider.getBoundingClientRect().height;
+          const width = slider.clientWidth;
+          const w = incoming.videoWidth || incoming.naturalWidth;
+          const h = incoming.videoHeight || incoming.naturalHeight;
+          const targetHeight = w && h ? width * h / w : oldHeight;
+          const duration = reduced() ? 0 : 240;
+          slider.style.height = oldHeight + 'px';
+          incoming.hidden = false;
+          incoming.style.position = 'absolute';
+          incoming.style.inset = '0';
+          incoming.style.opacity = '0';
+          if (outgoing.tagName === 'VIDEO') outgoing.pause();
+          if (duration && incoming.animate && slider.animate) {
+            await Promise.all([
+              slider.animate([{height:oldHeight+'px'},{height:targetHeight+'px'}],{duration,easing:'ease-in-out',fill:'forwards'}).finished,
+              incoming.animate([{opacity:0},{opacity:1}],{duration,easing:'ease-out',fill:'forwards'}).finished,
+              outgoing.animate([{opacity:1},{opacity:0}],{duration,easing:'ease-out',fill:'forwards'}).finished
+            ]);
+          }
+          outgoing.hidden = true;
+          incoming.style.removeProperty('position');
+          incoming.style.removeProperty('inset');
+          incoming.style.removeProperty('opacity');
+          slider.style.removeProperty('height');
+          [slider,incoming,outgoing].forEach(el => el.getAnimations().forEach(anim => anim.cancel()));
+          index = next;
+          count.textContent = (index+1)+' / '+media.length;
+          warm();
+        } catch (error) {
+          incoming.hidden = true;
+          outgoing.hidden = false;
+          incoming.style.removeProperty('position');
+          incoming.style.removeProperty('inset');
+          incoming.style.removeProperty('opacity');
+          slider.style.removeProperty('height');
+          [slider,incoming,outgoing].forEach(el => el.getAnimations().forEach(anim => anim.cancel()));
+          console.warn('Cobbles media could not be loaded', error);
+        } finally {
+          busy = false;
+          slider.removeAttribute('aria-busy');
+        }
+      };
+      media.forEach((el,i) => { el.hidden = i !== 0; });
+      slider.querySelector('.media-prev').addEventListener('click', () => show(-1));
+      slider.querySelector('.media-next').addEventListener('click', () => show(1));
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting)) { warm(); observer.disconnect(); }
+        }, {rootMargin:'700px'});
+        observer.observe(slider);
+      } else warm();
     });
     const video = document.getElementById('heritageVideo'); if (!video) return;
     const buttons = [...document.querySelectorAll('[data-heritage-video]')];
