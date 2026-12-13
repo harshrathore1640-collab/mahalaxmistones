@@ -2809,3 +2809,7 @@ input,select,textarea{max-width:100%;font-size:16px}
 .modal-main-video { width: 100%; height: 100%; display: block; object-fit: contain; background: #111; }
 .modal-video-thumb { display: grid; place-items: center; width: 100%; height: 100%; background: #17251e; color: white; font-size: 0.85rem; font-weight: 600; }
 .modal-thumb { border: 2px solid transparent; padding: 0; background: transparent; }
+
+/* Keep navigation above crossfading media. */
+.cobbles-slider .media-prev,.cobbles-slider .media-next,.cobbles-slider .media-count{z-index:3}
+.cobbles-slider[aria-busy='true'] .media-prev,.cobbles-slider[aria-busy='true'] .media-next{cursor:progress}
