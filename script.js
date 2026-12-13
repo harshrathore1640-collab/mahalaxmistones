@@ -197,8 +197,11 @@ document.addEventListener("DOMContentLoaded", () => {
         "assets/tandur-grey-blue-2.jpeg",
         "assets/tandur-grey-blue-3.jpeg",
         "assets/tandur-grey-blue-4.jpeg",
-        "assets/PAN.jpg",
-        "assets/TAN1.mp4"
+        "assets/tan1.jpeg",
+        "assets/tan2.jpeg",
+        "assets/tan3.jpeg",
+        "assets/tan4.jpeg",
+        "assets/tan.mp4"
       ]
     },
     leathers: {
