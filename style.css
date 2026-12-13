@@ -2773,33 +2773,35 @@ input,select,textarea{max-width:100%;font-size:16px}
 @media(max-width:380px){.calc-wrapper,.enquiry-card{padding:20px 12px}.calc-box,.enquiry-form-wrap{padding:16px 12px}.hero .stat-pill{min-width:0;padding:8px 4px}.stat-label{overflow-wrap:anywhere}.heritage-selectors{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 
-/* Manual cobbles galleries: show entire photo/video without mobile cropping. */
+/* Full-width media: intrinsic aspect ratio, no fixed frame or cropping. */
 .cobbles-card .cobbles-slider {
+  position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
   height: auto;
   min-height: 0;
-  overflow: hidden;
-  background: #e9ece7;
+  max-height: none;
+  aspect-ratio: auto;
+  background: transparent;
 }
 .cobbles-card .cobbles-slider img:not([hidden]),
 .cobbles-card .cobbles-slider video:not([hidden]) {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
   display: block;
+  position: static;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
   object-fit: contain;
-  position: absolute;
-  inset: 0;
-  background: #e9ece7;
+  background: transparent;
 }
-.cobbles-card .cobbles-slider video:not([hidden]) { background: #17251e; }
 .cobbles-card .cobbles-slider img[hidden],
 .cobbles-card .cobbles-slider video[hidden] { display: none !important; }
+.cobbles-slider .media-prev, .cobbles-slider .media-next { z-index: 2; }
 @media (max-width: 900px) {
-  .cobbles-card .cobbles-slider { aspect-ratio: 4 / 3; }
-  .cobbles-card .cobbles-slider img:not([hidden]),
-  .cobbles-card .cobbles-slider video:not([hidden]) { height: 100%; object-fit: contain; }
+  .cobbles-card { min-width: 0; }
+  .cobbles-card .cobbles-slider { aspect-ratio: auto; height: auto; }
 }
 /* Detail gallery: video can be selected using its thumbnail, without autoplay. */
 .modal-main-img-wrap { position: relative; }
