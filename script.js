@@ -196,12 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "assets/tandur-grey-blue.jpeg",
         "assets/tandur-grey-blue-2.jpeg",
         "assets/tandur-grey-blue-3.jpeg",
-        "assets/tandur-grey-blue-4.jpeg",
-        "assets/tan1.jpeg",
-        "assets/tan2.jpeg",
-        "assets/tan3.jpeg",
-        "assets/tan4.jpeg",
-        "assets/tan.mp4"
+        "assets/tandur-grey-blue-4.jpeg"
       ]
     },
     leathers: {
@@ -703,7 +698,14 @@ Please provide your best quarry quote and dispatch details.`;
           slider.removeAttribute('aria-busy');
         }
       };
-      media.forEach((el,i) => { el.hidden = i !== 0; });
+      media.forEach((el,i) => {
+        el.hidden = i !== 0;
+        if (el.tagName === 'VIDEO' && el.getAttribute('src') === 'assets/tan.mp4') {
+          el.defaultMuted = true;
+          el.muted = true;
+          el.addEventListener('volumechange', () => { if (!el.muted) el.muted = true; });
+        }
+      });
       slider.querySelector('.media-prev').addEventListener('click', () => show(-1));
       slider.querySelector('.media-next').addEventListener('click', () => show(1));
       if ('IntersectionObserver' in window) {
