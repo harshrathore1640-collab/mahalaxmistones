@@ -196,7 +196,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "assets/tandur-grey-blue.jpeg",
         "assets/tandur-grey-blue-2.jpeg",
         "assets/tandur-grey-blue-3.jpeg",
-        "assets/tandur-grey-blue-4.jpeg"
+        "assets/tandur-grey-blue-4.jpeg",
+        "assets/PAN.jpg",
+        "assets/TAN1.mp4"
       ]
     },
     leathers: {
@@ -276,23 +278,38 @@ document.addEventListener("DOMContentLoaded", () => {
     specFinishes.textContent = item.finishes;
     specUse.textContent = item.use;
 
-    // Gallery setup
-    modalMainImg.src = item.images[0];
-    modalMainImg.alt = item.title;
-
-    modalThumbs.innerHTML = item.images.map((imgSrc, idx) => `
-      <div class="modal-thumb ${idx === 0 ? 'active' : ''}" data-index="${idx}">
-        <img src="${imgSrc}" alt="${item.title} angle ${idx + 1}" loading="eager">
-      </div>
-    `).join("");
-
-    $$(".modal-thumb").forEach(thumb => {
-      thumb.addEventListener("click", () => {
-        $$(".modal-thumb").forEach(t => t.classList.remove("active"));
-        thumb.classList.add("active");
-        modalMainImg.src = item.images[thumb.dataset.index];
+    // Gallery supports both photos and videos, without autoplay.
+    const isVideo = source => /\.mp4(?:[?#]|$)/i.test(source);
+    const modalMainVideo = $("#modalMainVideo");
+    const showModalMedia = index => {
+      const source = item.images[index];
+      const video = isVideo(source);
+      modalMainImg.hidden = video;
+      modalMainVideo.hidden = !video;
+      modalMainVideo.pause();
+      modalMainVideo.removeAttribute("src");
+      modalMainVideo.load();
+      if (video) {
+        modalMainVideo.src = source;
+        modalMainVideo.setAttribute("aria-label", item.title + " video");
+        modalMainVideo.load();
+      } else {
+        modalMainImg.src = source;
+        modalMainImg.alt = item.title + " photo " + (index + 1);
+      }
+      $$(".modal-thumb", modalThumbs).forEach((thumb, thumbIndex) => {
+        thumb.classList.toggle("active", thumbIndex === index);
       });
+    };
+    modalThumbs.innerHTML = item.images.map((source, index) => `
+      <button type="button" class="modal-thumb ${index === 0 ? 'active' : ''}" data-index="${index}" aria-label="View ${isVideo(source) ? 'video' : 'photo'} ${index + 1}">
+        ${isVideo(source) ? '<span class="modal-video-thumb">▶ Video</span>' : `<img src="${source}" alt="${item.title} angle ${index + 1}" loading="lazy">`}
+      </button>
+    `).join("");
+    $$(".modal-thumb", modalThumbs).forEach(thumb => {
+      thumb.addEventListener("click", () => showModalMedia(Number(thumb.dataset.index)));
     });
+    showModalMedia(0);
 
     // Tailored WhatsApp inquiry link
     const waText = `Hello Mahalaxmi Stone, I am inquiring about *${item.title}*. Please share pricing for standard thicknesses and delivery details.`;
@@ -308,6 +325,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function closeDetailModal() {
+    const modalMainVideo = $("#modalMainVideo");
+    if (modalMainVideo) modalMainVideo.pause();
     if (typeof detailModal.close === "function") {
       detailModal.close();
     } else {
@@ -582,33 +601,33 @@ Please provide your best quarry quote and dispatch details.`;
 ;(() => {
   function initMedia() {
     document.querySelectorAll('[data-cobbles-slider]').forEach(slider => {
-      const images = [...slider.querySelectorAll('img,video')]; let index=0,timer,watchdog,epoch=0;
-      const stop=()=>clearTimeout(timer);
-      const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const start=()=>{stop();if(!reduced() && images[index].tagName!=='VIDEO')timer=setTimeout(()=>show(index+1),4000);};
-      const show=n=>{
-        stop();clearTimeout(watchdog);const token=++epoch;
-        index=(n+images.length)%images.length;
-        images.forEach((el,i)=>{el.hidden=i!==index;if(el.tagName==='VIDEO'&&i!==index)el.pause();});
-        const el=images[index];
-        slider.querySelector('.media-count').textContent=(index+1)+' / '+images.length;
-        if(el.tagName!=='VIDEO'){start();return;}
-        el.muted=true;el.defaultMuted=true;el.playsInline=true;el.controls=true;el.preload='auto';
-        if(el.readyState>0){try{el.currentTime=0;}catch{}}
-        const next=images[(index+1)%images.length];if(next.tagName==='VIDEO')next.preload='metadata';
-        const recover=()=>{if(token===epoch&&!reduced())show(index+1);};
-        watchdog=setTimeout(recover,20000);
-        el.play().catch(()=>{if(token===epoch){clearTimeout(watchdog);}});
+      const media = [...slider.querySelectorAll('img, video')];
+      const count = slider.querySelector('.media-count');
+      let index = 0;
+
+      const show = nextIndex => {
+        index = (nextIndex + media.length) % media.length;
+        media.forEach((element, mediaIndex) => {
+          const active = mediaIndex === index;
+          if (element.tagName === 'VIDEO' && !active) {
+            element.pause();
+            element.currentTime = 0;
+          }
+          element.hidden = !active;
+          if (element.tagName === 'VIDEO' && active) {
+            element.muted = true;
+            element.playsInline = true;
+            element.controls = true;
+            element.preload = 'metadata';
+            // Video playback is user-controlled; changing media is manual only.
+          }
+        });
+        count.textContent = (index + 1) + ' / ' + media.length;
       };
-      images.filter(el=>el.tagName==='VIDEO').forEach(v=>{
-        v.addEventListener('ended',()=>{if(!v.hidden&&!reduced())show(index+1);});
-        v.addEventListener('playing',()=>{if(!v.hidden)clearTimeout(watchdog);});
-        v.addEventListener('waiting',()=>{if(!v.hidden){clearTimeout(watchdog);const token=epoch;watchdog=setTimeout(()=>{if(token===epoch&&!v.paused&&!reduced())show(index+1);},20000);}});
-        v.addEventListener('error',()=>{if(!v.hidden&&!reduced()){clearTimeout(watchdog);const token=epoch;watchdog=setTimeout(()=>{if(token===epoch)show(index+1);},4000);}});
-      });
-      slider.querySelector('.media-prev').addEventListener('click',()=>show(index-1));
-      slider.querySelector('.media-next').addEventListener('click',()=>show(index+1));
-      slider.addEventListener('mouseenter',stop);slider.addEventListener('mouseleave',start);show(0);
+
+      slider.querySelector('.media-prev').addEventListener('click', () => show(index - 1));
+      slider.querySelector('.media-next').addEventListener('click', () => show(index + 1));
+      show(0);
     });
     const video = document.getElementById('heritageVideo'); if (!video) return;
     const buttons = [...document.querySelectorAll('[data-heritage-video]')];
