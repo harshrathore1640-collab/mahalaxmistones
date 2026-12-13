@@ -293,6 +293,11 @@ document.addEventListener("DOMContentLoaded", () => {
       modalMainVideo.removeAttribute("src");
       modalMainVideo.load();
       if (video) {
+        modalMainVideo.defaultMuted = true;
+        modalMainVideo.muted = true;
+        modalMainVideo.onvolumechange = () => {
+          if (!modalMainVideo.muted) modalMainVideo.muted = true;
+        };
         modalMainVideo.src = source;
         modalMainVideo.setAttribute("aria-label", item.title + " video");
         modalMainVideo.load();
